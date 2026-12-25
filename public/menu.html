@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Menu — Veg, Non-Veg, Roti &amp; Starters | SY Kitchen &amp; Spice</title>
+  <meta name="description" content="Browse the full SY Kitchen &amp; Spice menu: Malai Paneer, PBM, Kadai Paneer, Palak Paneer, Mix Veg, Aloo Gobi, Sev Bhaji, Chicken Masala, Butter Chicken, Chicken Handi, Biryani, Chapati, Tandoori Roti, Naan &amp; Starters." />
+  <meta name="keywords" content="SY menu, Malai Paneer price, PBM Paneer Butter Masala, Kadai Paneer, Palak Paneer, Mix Veg, Aloo Gobi, Sev Bhaji, Chicken Masala, Butter Chicken, Chicken Handi, Chicken Biryani, Chapati, Tandoori Roti, Plain Naan, Butter Naan, starters" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="/menu" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { display: ['Fraunces', 'Georgia', 'serif'], sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="sy-header-mount"></div>
+
+  <main class="pt-28 sm:pt-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10 animate-hero-in">
+      <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-[#C84B24] mb-2">Freshly Prepared Daily</span>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-[#14110F] mb-3">Our Crafted Menu</h1>
+      <p class="text-[#6E635A] text-sm sm:text-base">Hand-ground spices, fresh cottage cheese, smoky charcoal tandoor breads, and royal saffron biryani—order your favorites in one click.</p>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="bg-[#F4EEE4] border border-[#E5DBCE] rounded-3xl p-4 sm:p-5 mb-8 space-y-4 shadow-sm">
+      <div class="flex flex-col md:flex-row gap-4 md:items-center justify-between">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0" role="tablist" aria-label="Menu Categories">
+          <button type="button" data-category-tab="all" class="px-5 py-2.5 rounded-full text-sm font-bold bg-[#14110F] text-[#F8D27A] whitespace-nowrap cursor-pointer">All Dishes</button>
+          <button type="button" data-category-tab="veg" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-white whitespace-nowrap cursor-pointer">Veg</button>
+          <button type="button" data-category-tab="non-veg" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-white whitespace-nowrap cursor-pointer">Non-Veg</button>
+          <button type="button" data-category-tab="roti" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-white whitespace-nowrap cursor-pointer">Roti &amp; Naan</button>
+          <button type="button" data-category-tab="starters" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-white whitespace-nowrap cursor-pointer">Starters</button>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <svg class="w-4 h-4 text-[#8C7E71] absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+          </svg>
+          <input id="menu-search" type="search" placeholder="Search paneer, biryani, naan..." aria-label="Search dishes" class="w-full pl-11 pr-4 py-2.5 rounded-full bg-white border border-[#E5DBCE] text-sm" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E5DBCE]/70">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-diet-filter="all" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#C84B24] text-white cursor-pointer">All</button>
+          <button type="button" data-diet-filter="veg" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white cursor-pointer">Pure Veg</button>
+          <button type="button" data-diet-filter="non-veg" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white cursor-pointer">Non-Veg</button>
+          <button type="button" data-diet-filter="special" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white cursor-pointer">★ Today's Special</button>
+        </div>
+        <span id="menu-count" class="text-xs font-semibold text-[#6E635A]">Loading menu...</span>
+      </div>
+    </div>
+
+    <!-- Dish Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div class="h-80 rounded-3xl skeleton"></div>
+      <div class="h-80 rounded-3xl skeleton"></div>
+      <div class="h-80 rounded-3xl skeleton"></div>
+      <div class="h-80 rounded-3xl skeleton"></div>
+      <div class="h-80 rounded-3xl skeleton"></div>
+      <div class="h-80 rounded-3xl skeleton"></div>
+      <div class="h-80 rounded-3xl skeleton"></div>
+      <div class="h-80 rounded-3xl skeleton"></div>
+    </div>
+  </main>
+
+  <div id="sy-footer-mount"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>

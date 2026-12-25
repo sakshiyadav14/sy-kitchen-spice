@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders &amp; Reorder | SY Kitchen &amp; Spice</title>
+  <meta name="description" content="Track your current SY Kitchen &amp; Spice order status, browse past orders, and reorder your favorite meals in one tap." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { display: ['Fraunces', 'Georgia', 'serif'], sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="sy-header-mount"></div>
+
+  <main class="pt-28 sm:pt-32 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C84B24]">Live Order History</span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#14110F]">My Orders</h1>
+      </div>
+
+      <form id="order-lookup-form" class="flex gap-2 w-full md:w-auto">
+        <input id="lookup-code-input" type="text" placeholder="Track Order ID (e.g. SY-2026-...)" class="flex-1 md:w-64 px-4 py-2.5 rounded-full bg-white border border-[#E5DBCE] text-sm font-mono-code uppercase" />
+        <button type="submit" class="px-5 py-2.5 rounded-full bg-[#14110F] hover:bg-[#C84B24] text-white text-sm font-bold transition cursor-pointer shrink-0">Track</button>
+      </form>
+    </div>
+
+    <div id="orders-auth-hint" class="hidden mb-6 p-4 rounded-2xl bg-[#FDF6E8] border border-[#E8C577]/70 flex flex-wrap items-center justify-between gap-3 text-sm text-[#5C4417]">
+      <span>Showing orders placed on this device. <strong>Sign in</strong> to sync all previous orders across devices.</span>
+      <a href="/login?next=/orders" class="px-4 py-1.5 rounded-full bg-[#14110F] text-[#F8D27A] text-xs font-bold">Sign In</a>
+    </div>
+
+    <div id="orders-list" class="space-y-5">
+      <div class="h-44 rounded-3xl skeleton"></div>
+      <div class="h-44 rounded-3xl skeleton"></div>
+    </div>
+  </main>
+
+  <div id="sy-footer-mount"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/orders.js"></script>
+</body>
+</html>

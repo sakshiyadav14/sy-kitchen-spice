@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | SY Kitchen &amp; Spice</title>
+  <meta name="description" content="Register your free SY Kitchen &amp; Spice account with name, email, 10-digit contact number, and delivery address for instant ordering and reordering." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { display: ['Fraunces', 'Georgia', 'serif'], sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="sy-header-mount"></div>
+
+  <main class="pt-28 sm:pt-32 max-w-lg mx-auto px-4">
+    <div class="bg-white rounded-[32px] border border-[#EAE2D6] p-7 sm:p-9 shadow-xl animate-hero-in">
+      <div class="text-center mb-7">
+        <img src="/favicon.svg" alt="SY Logo" width="56" height="56" class="w-14 h-14 mx-auto mb-3 rounded-2xl shadow-md" />
+        <h1 class="font-display text-3xl font-bold text-[#14110F]">Join SY Kitchen &amp; Spice</h1>
+        <p class="text-sm text-[#6E635A] mt-1">Create your account for saved addresses, live tracking &amp; one-click reorder.</p>
+      </div>
+
+      <div id="register-error" class="hidden mb-4 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+
+      <form id="register-form" class="space-y-4">
+        <div>
+          <label for="reg-name" class="block text-xs font-bold uppercase tracking-wider text-[#5C5148] mb-1.5">Full Name *</label>
+          <input id="reg-name" type="text" required autocomplete="name" placeholder="e.g. Priya Deshmukh" class="w-full px-4 py-3 rounded-2xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="reg-email" class="block text-xs font-bold uppercase tracking-wider text-[#5C5148] mb-1.5">Email Address *</label>
+            <input id="reg-email" type="email" required autocomplete="email" placeholder="priya@email.com" class="w-full px-4 py-3 rounded-2xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm" />
+          </div>
+          <div>
+            <label for="reg-phone" class="block text-xs font-bold uppercase tracking-wider text-[#5C5148] mb-1.5">Contact No. (max 10 digits) *</label>
+            <input id="reg-phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required autocomplete="tel-national" placeholder="9876543210" class="w-full px-4 py-3 rounded-2xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm font-mono-code" />
+          </div>
+        </div>
+
+        <div>
+          <label for="reg-address" class="block text-xs font-bold uppercase tracking-wider text-[#5C5148] mb-1.5">Delivery Address *</label>
+          <textarea id="reg-address" rows="2" required autocomplete="street-address" placeholder="Flat, Street, Landmark, City, PIN" class="w-full px-4 py-3 rounded-2xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm"></textarea>
+        </div>
+
+        <div>
+          <label for="reg-password" class="block text-xs font-bold uppercase tracking-wider text-[#5C5148] mb-1.5">Password (min 6 characters) *</label>
+          <input id="reg-password" type="password" minlength="6" required autocomplete="new-password" placeholder="Create a password" class="w-full px-4 py-3 rounded-2xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm" />
+          <p class="text-[11px] text-[#8C7E71] mt-1">Stored securely as a SHA-1 digest in SQLite per platform specification.</p>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-[#C84B24] hover:bg-[#A63A19] text-white font-bold text-sm shadow-lg shadow-[#C84B24]/25 transition cursor-pointer">Create Account →</button>
+      </form>
+
+      <p class="text-center text-sm text-[#6E635A] mt-6">
+        Already have an account? <a href="/login" class="font-bold text-[#C84B24] hover:underline">Sign In</a>
+      </p>
+    </div>
+  </main>
+
+  <div id="sy-footer-mount"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

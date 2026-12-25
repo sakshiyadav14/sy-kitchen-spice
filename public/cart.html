@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart | SY Kitchen &amp; Spice</title>
+  <meta name="description" content="Review your selected dishes, adjust quantities, apply promo codes like SY10 or WELCOME50, and proceed to fast checkout at SY Kitchen &amp; Spice." />
+  <meta name="keywords" content="SY cart, food cart, order summary, promo code SY10" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { display: ['Fraunces', 'Georgia', 'serif'], sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="sy-header-mount"></div>
+
+  <main class="pt-28 sm:pt-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Checkout Step Indicator -->
+    <div class="flex items-center justify-center gap-2 sm:gap-4 text-xs font-bold mb-10">
+      <span class="px-3.5 py-1.5 rounded-full bg-[#14110F] text-[#F8D27A]">1. Cart</span>
+      <span class="w-6 h-0.5 bg-[#D9CFC2]"></span>
+      <span class="px-3.5 py-1.5 rounded-full bg-[#F4EEE4] text-[#8C7E71]">2. Checkout</span>
+      <span class="w-6 h-0.5 bg-[#D9CFC2]"></span>
+      <span class="px-3.5 py-1.5 rounded-full bg-[#F4EEE4] text-[#8C7E71]">3. Payment</span>
+      <span class="w-6 h-0.5 bg-[#D9CFC2]"></span>
+      <span class="px-3.5 py-1.5 rounded-full bg-[#F4EEE4] text-[#8C7E71]">4. Done</span>
+    </div>
+
+    <div class="mb-8">
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#14110F]">Your Food Cart</h1>
+      <p class="text-sm text-[#6E635A] mt-1">Adjust quantities, remove items, or apply a promo code before checkout.</p>
+    </div>
+
+    <div id="cart-empty-state" class="hidden text-center py-20 bg-white rounded-3xl border border-[#EAE2D6] shadow-sm">
+      <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-[#F4EEE4] flex items-center justify-center text-4xl">🛒</div>
+      <h2 class="font-display text-3xl font-bold text-[#14110F] mb-2">Your cart is empty</h2>
+      <p class="text-[#6E635A] mb-7">Explore our freshly cooked Malai Paneer, Butter Chicken, Biryani, and Naan.</p>
+      <a href="/menu" class="inline-block px-8 py-3.5 rounded-full bg-[#C84B24] hover:bg-[#A63A19] text-white font-bold shadow-lg transition">Explore Menu →</a>
+    </div>
+
+    <div id="cart-content-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section id="cart-items-list" class="lg:col-span-8 space-y-4"></section>
+      <aside id="cart-summary-panel" class="lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-3xl border border-[#EAE2D6] p-6 shadow-md"></aside>
+    </div>
+  </main>
+
+  <div id="sy-footer-mount"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none" role="img" aria-label="Mobile Checkout and Multi-Payment UX Illustration">
+  <defs>
+    <linearGradient id="bgPay" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#11100E"/>
+      <stop offset="50%" stop-color="#1B1612"/>
+      <stop offset="100%" stop-color="#101815"/>
+    </linearGradient>
+    <radialGradient id="amberHalo" cx="0.5" cy="0.5" r="0.45">
+      <stop offset="0%" stop-color="#E87A35" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#E87A35" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="emeraldHalo" cx="0.82" cy="0.28" r="0.35">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="btnAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E87A35"/>
+      <stop offset="100%" stop-color="#C84B24"/>
+    </linearGradient>
+    <linearGradient id="glassP" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgPay)"/>
+  <rect width="1200" height="675" fill="url(#amberHalo)"/>
+  <rect width="1200" height="675" fill="url(#emeraldHalo)"/>
+
+  <!-- Decorative orbit rings -->
+  <circle cx="600" cy="340" r="245" stroke="#F8D27A" stroke-opacity="0.09" stroke-width="1.5" stroke-dasharray="6 10"/>
+  <circle cx="600" cy="340" r="320" stroke="#34D399" stroke-opacity="0.07" stroke-width="1.2"/>
+
+  <!-- Left Flow Step Card -->
+  <rect x="110" y="182" width="278" height="310" rx="26" fill="url(#glassP)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="142" y="226" fill="#F8D27A" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="2">CHECKOUT FLOW</text>
+
+  <circle cx="158" cy="276" r="16" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.5"/>
+  <text x="158" y="281" text-anchor="middle" fill="#34D399" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1</text>
+  <text x="190" y="281" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Cart Summary</text>
+
+  <circle cx="158" cy="336" r="16" fill="#E87A35" fill-opacity="0.22" stroke="#E87A35" stroke-width="1.5"/>
+  <text x="158" y="341" text-anchor="middle" fill="#F08A43" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2</text>
+  <text x="190" y="341" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="16" font-weight="600">10-Digit Phone</text>
+
+  <circle cx="158" cy="396" r="16" fill="#F5C451" fill-opacity="0.2" stroke="#F5C451" stroke-width="1.5"/>
+  <text x="158" y="401" text-anchor="middle" fill="#F5C451" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3</text>
+  <text x="190" y="401" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="16" font-weight="600">UPI · COD · Card</text>
+
+  <circle cx="158" cy="456" r="16" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.5"/>
+  <text x="158" y="461" text-anchor="middle" fill="#34D399" font-family="system-ui, sans-serif" font-size="12" font-weight="700">✓</text>
+  <text x="190" y="461" fill="#34D399" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Confirmed</text>
+
+  <!-- Center Smartphone Mockup -->
+  <rect x="448" y="64" width="304" height="548" rx="44" fill="#181412" stroke="#F8D27A" stroke-opacity="0.45" stroke-width="2.5"/>
+  <rect x="556" y="84" width="88" height="20" rx="10" fill="#0B0908"/>
+
+  <!-- Screen inside phone -->
+  <text x="480" y="148" fill="#FAF6F0" font-family="Georgia, serif" font-size="22" font-weight="700">SY Payment</text>
+  <text x="480" y="172" fill="#B6ADA3" font-family="system-ui, sans-serif" font-size="12">Secure one-tap mobile checkout</text>
+
+  <!-- Method pills -->
+  <rect x="480" y="198" width="240" height="62" rx="16" fill="#E87A35" fill-opacity="0.16" stroke="#E87A35" stroke-width="1.6"/>
+  <circle cx="512" cy="229" r="12" fill="#E87A35"/>
+  <text x="536" y="226" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="14" font-weight="700">UPI Instant Pay</text>
+  <text x="536" y="244" fill="#F8D27A" font-family="system-ui, sans-serif" font-size="11">QR + Handle Verification</text>
+
+  <rect x="480" y="274" width="240" height="58" rx="16" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <circle cx="512" cy="303" r="10" stroke="#B6ADA3" stroke-width="1.5"/>
+  <text x="536" y="308" fill="#E5DDD5" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Cash on Delivery</text>
+
+  <rect x="480" y="346" width="240" height="58" rx="16" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <circle cx="512" cy="375" r="10" stroke="#B6ADA3" stroke-width="1.5"/>
+  <text x="536" y="380" fill="#E5DDD5" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Credit / Debit Card</text>
+
+  <!-- Total summary inside phone -->
+  <rect x="480" y="426" width="240" height="64" rx="16" fill="#FFFFFF" fill-opacity="0.04"/>
+  <text x="500" y="454" fill="#B6ADA3" font-family="system-ui, sans-serif" font-size="12">Total Payable</text>
+  <text x="500" y="478" fill="#FAF6F0" font-family="Georgia, serif" font-size="22" font-weight="700">₹748.00</text>
+  <rect x="646" y="446" width="58" height="24" rx="12" fill="#34D399" fill-opacity="0.2"/>
+  <text x="675" y="462" text-anchor="middle" fill="#34D399" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SAFE</text>
+
+  <!-- Pay Button -->
+  <rect x="480" y="510" width="240" height="54" rx="27" fill="url(#btnAmber)"/>
+  <text x="600" y="543" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="0.8">Confirm Order →</text>
+
+  <!-- Right Card: Live Order Badge -->
+  <rect x="812" y="212" width="278" height="250" rx="26" fill="url(#glassP)" stroke="#34D399" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="860" cy="264" r="22" fill="#34D399" fill-opacity="0.18"/>
+  <path d="M851 264L857 270L870 256" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="896" y="260" fill="#34D399" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">VERIFIED</text>
+  <text x="896" y="282" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Masked Card Refs</text>
+  <text x="840" y="328" fill="#B6ADA3" font-family="system-ui, sans-serif" font-size="13">Zero raw card numbers or</text>
+  <text x="840" y="348" fill="#B6ADA3" font-family="system-ui, sans-serif" font-size="13">CVVs are ever saved in DB.</text>
+  <rect x="840" y="378" width="222" height="52" rx="14" fill="#FFFFFF" fill-opacity="0.06"/>
+  <text x="860" y="409" fill="#F8D27A" font-family="ui-monospace, monospace" font-size="14" font-weight="600">CARD-XXXX-4242</text>
+</svg>

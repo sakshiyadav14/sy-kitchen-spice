@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Article | SY Kitchen &amp; Spice Blog</title>
+  <meta name="description" content="Read technical engineering insights on Node.js, SQLite, SEO performance, and mobile UX from SY Kitchen &amp; Spice." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { display: ['Fraunces', 'Georgia', 'serif'], sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="sy-header-mount"></div>
+
+  <main class="pt-28 sm:pt-32 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <article id="blog-detail-container" class="bg-white rounded-[32px] border border-[#EAE2D6] p-6 sm:p-10 lg:p-14 shadow-sm">
+      <div class="h-10 w-48 skeleton rounded-full mb-6"></div>
+      <div class="h-14 w-full skeleton rounded-2xl mb-6"></div>
+      <div class="aspect-[16/9] skeleton rounded-3xl mb-8"></div>
+      <div class="h-40 w-full skeleton rounded-2xl"></div>
+    </article>
+
+    <section class="mt-16">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#14110F] mb-6">More Technical Articles</h2>
+      <div id="more-blogs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+  </main>
+
+  <div id="sy-footer-mount"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/blogs.js"></script>
+</body>
+</html>

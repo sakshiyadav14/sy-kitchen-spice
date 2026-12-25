@@ -1,0 +1,25 @@
+{
+  "name": "sy-food-ecommerce",
+  "version": "1.0.0",
+  "description": "SY — Food & Beverage E-Commerce Platform built with HTML, Tailwind CSS, JavaScript, Node.js, and SQLite. Render deployable.",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "check": "node --check server/index.js && node --check server/db.js && node --check server/auth.js && node --check server/validators.js && node --check server/seo.js"
+  },
+  "keywords": [
+    "sy",
+    "restaurant",
+    "food-delivery",
+    "ecommerce",
+    "nodejs",
+    "sqlite",
+    "tailwindcss",
+    "render"
+  ],
+  "license": "MIT"
+}

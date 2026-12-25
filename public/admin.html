@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | SY Kitchen &amp; Spice</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { display: ['Fraunces', 'Georgia', 'serif'], sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="sy-header-mount"></div>
+
+  <main class="pt-28 sm:pt-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Protected Gate -->
+    <div id="admin-gate" class="hidden max-w-md mx-auto text-center bg-white rounded-3xl border border-[#EAE2D6] p-10 shadow-lg">
+      <div class="text-4xl mb-4">🔐</div>
+      <h1 class="font-display text-3xl font-bold mb-2">Admin Access Required</h1>
+      <p class="text-sm text-[#6E635A] mb-6">Sign in with <code class="font-mono-code text-[#C84B24]">admin@gmail.com</code> / <code class="font-mono-code text-[#C84B24]">Admin@123</code> to manage orders, menu items, and customers.</p>
+      <a href="/login?next=/admin" class="inline-block px-7 py-3 rounded-full bg-[#C84B24] hover:bg-[#A63A19] text-white font-bold text-sm transition">Go to Admin Login →</a>
+    </div>
+
+    <!-- Admin Dashboard App -->
+    <div id="admin-app" class="hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C84B24]">SY Operations Console</span>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#14110F]">Admin Dashboard</h1>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-admin-tab="orders" class="px-5 py-2.5 rounded-full text-sm font-bold bg-[#14110F] text-[#F8D27A] cursor-pointer">Orders</button>
+          <button type="button" data-admin-tab="menu" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-white border border-[#E5DBCE] cursor-pointer">Menu Manager</button>
+          <button type="button" data-admin-tab="users" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-white border border-[#E5DBCE] cursor-pointer">Customers</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-[#14110F] text-white rounded-3xl p-5 shadow-md">
+          <span class="block text-xs text-[#C6BBAE] mb-1">Revenue</span>
+          <span id="kpi-revenue" class="font-display text-2xl sm:text-3xl font-bold text-[#F8D27A]">₹0</span>
+        </div>
+        <div class="bg-white rounded-3xl border border-[#EAE2D6] p-5">
+          <span class="block text-xs text-[#8C7E71] mb-1">Total Orders</span>
+          <span id="kpi-orders" class="font-display text-2xl sm:text-3xl font-bold text-[#14110F]">0</span>
+        </div>
+        <div class="bg-white rounded-3xl border border-[#EAE2D6] p-5">
+          <span class="block text-xs text-[#8C7E71] mb-1">Active Queue</span>
+          <span id="kpi-active" class="font-display text-2xl sm:text-3xl font-bold text-[#C84B24]">0</span>
+        </div>
+        <div class="bg-white rounded-3xl border border-[#EAE2D6] p-5">
+          <span class="block text-xs text-[#8C7E71] mb-1">Customers</span>
+          <span id="kpi-users" class="font-display text-2xl sm:text-3xl font-bold text-[#14110F]">0</span>
+        </div>
+        <div class="bg-white rounded-3xl border border-[#EAE2D6] p-5 col-span-2 lg:col-span-1">
+          <span class="block text-xs text-[#8C7E71] mb-1">Menu Dishes</span>
+          <span id="kpi-dishes" class="font-display text-2xl sm:text-3xl font-bold text-[#1B7F46]">0</span>
+        </div>
+      </div>
+
+      <!-- Panel: Orders -->
+      <section data-admin-panel="orders" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 bg-white rounded-3xl border border-[#EAE2D6] overflow-hidden shadow-sm">
+          <div class="px-6 py-4 border-b border-[#F0E8DC]">
+            <h2 class="font-display text-xl font-bold">Live Order Management</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-[#FBF8F3] text-[11px] uppercase tracking-wider text-[#6E635A] font-bold">
+                <tr>
+                  <th class="px-4 py-3">Order ID</th>
+                  <th class="px-4 py-3">Customer</th>
+                  <th class="px-4 py-3">Items</th>
+                  <th class="px-4 py-3">Total</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3">Placed</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 bg-white rounded-3xl border border-[#EAE2D6] p-6 shadow-sm">
+          <h2 class="font-display text-xl font-bold mb-3">Top Selling Dishes</h2>
+          <ul id="top-dishes-list"></ul>
+        </aside>
+      </section>
+
+      <!-- Panel: Menu Manager -->
+      <section data-admin-panel="menu" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-4 bg-white rounded-3xl border border-[#EAE2D6] p-6 shadow-sm">
+          <h2 class="font-display text-xl font-bold mb-4">Add New Dish</h2>
+          <form id="add-dish-form" class="space-y-3.5">
+            <input id="dish-name" type="text" required placeholder="Dish Name (e.g. Garlic Naan)" class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm" />
+            <div class="grid grid-cols-2 gap-3">
+              <select id="dish-category" class="px-3 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm">
+                <option value="veg">Veg</option>
+                <option value="non-veg">Non-Veg</option>
+                <option value="roti">Roti</option>
+                <option value="starters">Starters</option>
+              </select>
+              <select id="dish-veg" class="px-3 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm">
+                <option value="1">Veg</option>
+                <option value="0">Non-Veg</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <input id="dish-price" type="number" min="1" step="1" required placeholder="Price (₹)" class="px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm" />
+              <select id="dish-spice" class="px-3 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm">
+                <option value="None">None</option>
+                <option value="Mild">Mild</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Spicy">Spicy</option>
+              </select>
+            </div>
+            <select id="dish-image" class="w-full px-3 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm"></select>
+            <textarea id="dish-desc" rows="2" required placeholder="Short appetizing description..." class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm"></textarea>
+            <div class="flex items-center gap-4 text-xs font-semibold">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="dish-special" type="checkbox" class="accent-[#C84B24]" /> Today's Special</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="dish-popular" type="checkbox" class="accent-[#C84B24]" /> Popular</label>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-full bg-[#C84B24] hover:bg-[#A63A19] text-white font-bold text-sm transition cursor-pointer">+ Add Dish to Menu</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-8 bg-white rounded-3xl border border-[#EAE2D6] overflow-hidden shadow-sm">
+          <div class="px-6 py-4 border-b border-[#F0E8DC]">
+            <h2 class="font-display text-xl font-bold">All Menu Items</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-[#FBF8F3] text-[11px] uppercase tracking-wider text-[#6E635A] font-bold">
+                <tr>
+                  <th class="px-4 py-3">Dish</th>
+                  <th class="px-4 py-3">Price</th>
+                  <th class="px-4 py-3">Tags</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-menu-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel: Users -->
+      <section data-admin-panel="users" class="hidden bg-white rounded-3xl border border-[#EAE2D6] overflow-hidden shadow-sm">
+        <div class="px-6 py-4 border-b border-[#F0E8DC]">
+          <h2 class="font-display text-xl font-bold">Registered Users &amp; Admins</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-[#FBF8F3] text-[11px] uppercase tracking-wider text-[#6E635A] font-bold">
+              <tr>
+                <th class="px-4 py-3">Name</th>
+                <th class="px-4 py-3">Email</th>
+                <th class="px-4 py-3">Contact</th>
+                <th class="px-4 py-3">Address</th>
+                <th class="px-4 py-3">Role</th>
+                <th class="px-4 py-3 text-center">Orders</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="sy-footer-mount"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

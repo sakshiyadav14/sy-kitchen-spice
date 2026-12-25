@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none" role="img" aria-label="Technical SEO and Core Web Vitals Architecture Illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#120E0B"/>
+      <stop offset="55%" stop-color="#1C1510"/>
+      <stop offset="100%" stop-color="#0E1413"/>
+    </linearGradient>
+    <radialGradient id="glowAmber" cx="0.25" cy="0.3" r="0.55">
+      <stop offset="0%" stop-color="#E87A35" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#E87A35" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="0.78" cy="0.65" r="0.5">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chartLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E87A35"/>
+      <stop offset="55%" stop-color="#F5C451"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glowAmber)"/>
+  <rect width="1200" height="675" fill="url(#glowTeal)"/>
+
+  <!-- Left Gauge Card: Lighthouse Performance -->
+  <rect x="92" y="128" width="330" height="390" rx="28" fill="url(#cardGlass)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="128" y="176" fill="#F8D27A" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" letter-spacing="2.4">CORE WEB VITALS</text>
+  <circle cx="257" cy="306" r="88" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="16"/>
+  <circle cx="257" cy="306" r="88" stroke="#34D399" stroke-width="16" stroke-linecap="round" stroke-dasharray="520 553" transform="rotate(-90 257 306)"/>
+  <text x="257" y="318" text-anchor="middle" fill="#FAF6F0" font-family="Georgia, serif" font-size="56" font-weight="700">98</text>
+  <text x="257" y="346" text-anchor="middle" fill="#34D399" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.8">PERFORMANCE</text>
+
+  <rect x="128" y="424" width="76" height="60" rx="12" fill="#FFFFFF" fill-opacity="0.05"/>
+  <text x="166" y="452" text-anchor="middle" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="18" font-weight="700">1.1s</text>
+  <text x="166" y="472" text-anchor="middle" fill="#B6ADA3" font-family="system-ui, sans-serif" font-size="11" letter-spacing="1">LCP</text>
+
+  <rect x="219" y="424" width="76" height="60" rx="12" fill="#FFFFFF" fill-opacity="0.05"/>
+  <text x="257" y="452" text-anchor="middle" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="18" font-weight="700">0.01</text>
+  <text x="257" y="472" text-anchor="middle" fill="#B6ADA3" font-family="system-ui, sans-serif" font-size="11" letter-spacing="1">CLS</text>
+
+  <rect x="310" y="424" width="76" height="60" rx="12" fill="#FFFFFF" fill-opacity="0.05"/>
+  <text x="348" y="452" text-anchor="middle" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="18" font-weight="700">100</text>
+  <text x="348" y="472" text-anchor="middle" fill="#B6ADA3" font-family="system-ui, sans-serif" font-size="11" letter-spacing="1">SEO</text>
+
+  <!-- Right Main Card: Search Traffic Growth -->
+  <rect x="466" y="102" width="640" height="316" rx="28" fill="url(#cardGlass)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="506" y="148" fill="#E8B85C" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" letter-spacing="2.4">ORGANIC DISCOVERY · GOOGLE &amp; BING</text>
+  <text x="506" y="186" fill="#FAF6F0" font-family="Georgia, serif" font-size="28" font-weight="700">Structured Data + Sitemap Indexing</text>
+
+  <line x1="506" y1="240" x2="1064" y2="240" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <line x1="506" y1="295" x2="1064" y2="295" stroke="#FFFFFF" stroke-opacity="0.06"/>
+  <line x1="506" y1="350" x2="1064" y2="350" stroke="#FFFFFF" stroke-opacity="0.06"/>
+
+  <path d="M 506 364 C 580 356, 625 322, 695 314 C 765 306, 815 268, 885 244 C 950 222, 1005 202, 1064 188 L 1064 380 L 506 380 Z" fill="url(#chartFill)"/>
+  <path d="M 506 364 C 580 356, 625 322, 695 314 C 765 306, 815 268, 885 244 C 950 222, 1005 202, 1064 188" stroke="url(#chartLine)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <circle cx="695" cy="314" r="6" fill="#F5C451"/>
+  <circle cx="885" cy="244" r="6" fill="#88D997"/>
+  <circle cx="1064" cy="188" r="8" fill="#34D399" stroke="#120E0B" stroke-width="3"/>
+
+  <!-- Bottom Floating Schema Cards -->
+  <rect x="466" y="448" width="198" height="108" rx="20" fill="url(#cardGlass)" stroke="#E87A35" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="492" y="486" fill="#F08A43" font-family="ui-monospace, monospace" font-size="13" font-weight="600">JSON-LD</text>
+  <text x="492" y="514" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Restaurant &amp; Menu</text>
+  <text x="492" y="534" fill="#B6ADA3" font-family="system-ui, sans-serif" font-size="12">Rich snippet schema</text>
+
+  <rect x="687" y="448" width="198" height="108" rx="20" fill="url(#cardGlass)" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="713" y="486" fill="#34D399" font-family="ui-monospace, monospace" font-size="13" font-weight="600">sitemap.xml</text>
+  <text x="713" y="514" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Auto-Indexed</text>
+  <text x="713" y="534" fill="#B6ADA3" font-family="system-ui, sans-serif" font-size="12">Dishes + Tech blogs</text>
+
+  <rect x="908" y="448" width="198" height="108" rx="20" fill="url(#cardGlass)" stroke="#F5C451" stroke-opacity="0.45" stroke-width="1.3"/>
+  <text x="934" y="486" fill="#F5C451" font-family="ui-monospace, monospace" font-size="13" font-weight="600">OG + Meta</text>
+  <text x="934" y="514" fill="#FAF6F0" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Social Ready</text>
+  <text x="934" y="534" fill="#B6ADA3" font-family="system-ui, sans-serif" font-size="12">Canonical URLs</text>
+</svg>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment — UPI, COD &amp; Card | SY Kitchen &amp; Spice</title>
+  <meta name="description" content="Choose UPI, Cash on Delivery (COD), or Card payment to confirm your SY Kitchen &amp; Spice food order." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { display: ['Fraunces', 'Georgia', 'serif'], sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="sy-header-mount"></div>
+
+  <main class="pt-28 sm:pt-32 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-center gap-2 sm:gap-4 text-xs font-bold mb-10">
+      <a href="/cart" class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800">✓ Cart</a>
+      <span class="w-6 h-0.5 bg-emerald-500"></span>
+      <a href="/checkout" class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800">✓ Checkout</a>
+      <span class="w-6 h-0.5 bg-[#C84B24]"></span>
+      <span class="px-3.5 py-1.5 rounded-full bg-[#14110F] text-[#F8D27A]">3. Payment</span>
+      <span class="w-6 h-0.5 bg-[#D9CFC2]"></span>
+      <span class="px-3.5 py-1.5 rounded-full bg-[#F4EEE4] text-[#8C7E71]">4. Done</span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section class="lg:col-span-7 bg-white rounded-3xl border border-[#EAE2D6] p-6 sm:p-8 shadow-sm">
+        <h1 class="font-display text-3xl font-bold text-[#14110F] mb-2">Choose Payment Method</h1>
+        <p class="text-sm text-[#6E635A] mb-6">Demo payment gateway — raw card numbers and CVVs are never stored on our server.</p>
+
+        <div id="payment-delivery-info" class="mb-6 p-4 rounded-2xl bg-[#FBF8F3] border border-[#EAE2D6]"></div>
+        <div id="payment-error" class="hidden mb-5 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+
+        <form id="payment-form" class="space-y-4">
+          <!-- Method Option: UPI -->
+          <div data-method-card="UPI" class="p-4 rounded-2xl border-2 border-[#C84B24] bg-[#FDF4EF] cursor-pointer">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="method" value="UPI" checked class="accent-[#C84B24] w-4 h-4" />
+              <div class="flex-1">
+                <span class="font-bold text-[#1A1512] block">UPI Instant Pay</span>
+                <span class="text-xs text-[#6E635A]">GPay, PhonePe, Paytm, BHIM or any UPI ID</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase">Fastest</span>
+            </label>
+
+            <div id="panel-UPI" class="mt-4 pt-4 border-t border-[#E5D5CB] grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+              <div class="sm:col-span-8 space-y-3">
+                <label for="upi-id" class="block text-xs font-bold uppercase tracking-wider text-[#5C5148]">Enter UPI ID</label>
+                <input id="upi-id" type="text" placeholder="yourname@okaxis" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E5DBCE] text-sm font-mono-code" />
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-upi-chip="@okaxis" class="px-2.5 py-1 rounded-full bg-white border border-[#E5DBCE] hover:border-[#C84B24] text-[11px] font-semibold cursor-pointer">@okaxis</button>
+                  <button type="button" data-upi-chip="@ybl" class="px-2.5 py-1 rounded-full bg-white border border-[#E5DBCE] hover:border-[#C84B24] text-[11px] font-semibold cursor-pointer">@ybl</button>
+                  <button type="button" data-upi-chip="@paytm" class="px-2.5 py-1 rounded-full bg-white border border-[#E5DBCE] hover:border-[#C84B24] text-[11px] font-semibold cursor-pointer">@paytm</button>
+                </div>
+              </div>
+              <div class="sm:col-span-4 flex flex-col items-center">
+                <!-- Decorative vector QR preview -->
+                <svg class="w-24 h-24 p-2 bg-white rounded-xl border border-[#E5DBCE]" viewBox="0 0 64 64" fill="#14110F" aria-label="Demo UPI QR Code">
+                  <rect x="4" y="4" width="18" height="18" rx="2" fill="none" stroke="#14110F" stroke-width="4"/><rect x="10" y="10" width="6" height="6"/>
+                  <rect x="42" y="4" width="18" height="18" rx="2" fill="none" stroke="#14110F" stroke-width="4"/><rect x="48" y="10" width="6" height="6"/>
+                  <rect x="4" y="42" width="18" height="18" rx="2" fill="none" stroke="#14110F" stroke-width="4"/><rect x="10" y="48" width="6" height="6"/>
+                  <rect x="28" y="8" width="4" height="8"/><rect x="34" y="12" width="4" height="8"/>
+                  <rect x="28" y="24" width="8" height="8" fill="#C84B24"/>
+                  <rect x="8" y="28" width="8" height="4"/><rect x="18" y="30" width="6" height="6"/>
+                  <rect x="40" y="28" width="6" height="6"/><rect x="50" y="28" width="10" height="4"/>
+                  <rect x="28" y="38" width="6" height="6"/><rect x="38" y="42" width="8" height="4"/>
+                  <rect x="50" y="38" width="10" height="10"/><rect x="28" y="50" width="14" height="6"/>
+                  <rect x="48" y="54" width="12" height="6"/>
+                </svg>
+                <span class="text-[10px] text-[#8C7E71] mt-1 font-medium">sykitchen@upi (Demo)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Method Option: COD -->
+          <div data-method-card="COD" class="p-4 rounded-2xl border-2 border-[#E5DBCE] bg-white cursor-pointer">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="method" value="COD" class="accent-[#C84B24] w-4 h-4" />
+              <div class="flex-1">
+                <span class="font-bold text-[#1A1512] block">Cash on Delivery (COD)</span>
+                <span class="text-xs text-[#6E635A]">Pay cash or scan at your doorstep upon arrival</span>
+              </div>
+              <span class="text-lg">💵</span>
+            </label>
+            <div id="panel-COD" class="hidden mt-3 pt-3 border-t border-[#F0E8DC] text-xs text-[#5C5148]">
+              Please keep exact change ready if possible. No extra COD handling charge!
+            </div>
+          </div>
+
+          <!-- Method Option: CARD -->
+          <div data-method-card="CARD" class="p-4 rounded-2xl border-2 border-[#E5DBCE] bg-white cursor-pointer">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="method" value="CARD" class="accent-[#C84B24] w-4 h-4" />
+              <div class="flex-1">
+                <span class="font-bold text-[#1A1512] block">Credit / Debit Card</span>
+                <span class="text-xs text-[#6E635A]">Visa, Mastercard, RuPay · Only last 4 digits saved</span>
+              </div>
+              <span class="text-lg">💳</span>
+            </label>
+            <div id="panel-CARD" class="hidden mt-4 pt-4 border-t border-[#F0E8DC] space-y-3">
+              <div>
+                <label for="card-number" class="block text-xs font-bold uppercase tracking-wider text-[#5C5148] mb-1">Card Number</label>
+                <input id="card-number" type="text" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm font-mono-code" />
+              </div>
+              <div>
+                <label for="card-name" class="block text-xs font-bold uppercase tracking-wider text-[#5C5148] mb-1">Cardholder Name</label>
+                <input id="card-name" type="text" placeholder="Name on card" class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="card-expiry" class="block text-xs font-bold uppercase tracking-wider text-[#5C5148] mb-1">Expiry (MM/YY)</label>
+                  <input id="card-expiry" type="text" inputmode="numeric" maxlength="5" placeholder="12/28" class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm font-mono-code" />
+                </div>
+                <div>
+                  <label for="card-cvv" class="block text-xs font-bold uppercase tracking-wider text-[#5C5148] mb-1">CVV</label>
+                  <input id="card-cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••" class="w-full px-4 py-2.5 rounded-xl bg-[#FBF8F3] border border-[#E5DBCE] text-sm font-mono-code" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="place-order-btn" type="submit" class="w-full mt-4 py-4 rounded-full bg-[#C84B24] hover:bg-[#A63A19] text-white font-bold text-base shadow-lg shadow-[#C84B24]/25 transition cursor-pointer">
+            Pay Securely
+          </button>
+        </form>
+      </section>
+
+      <aside id="payment-summary" class="lg:col-span-5 bg-white rounded-3xl border border-[#EAE2D6] p-6 shadow-md lg:sticky lg:top-24">
+        <div class="h-44 skeleton rounded-2xl"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="sy-footer-mount"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/payment.js"></script>
+</body>
+</html>
