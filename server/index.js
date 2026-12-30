@@ -749,7 +749,7 @@ const server = http.createServer(async (req, res) => {
       setSecurityHeaders(res);
       res.writeHead(200, {
         'Content-Type': 'text/plain; charset=utf-8',
-        'Cache-Control': 'public, max-age=3600'
+        'Cache-Control': 'no-cache, no-store, must-revalidate'
       });
       res.end(buildRobotsTxt(getBaseUrl(req)));
       return;
@@ -759,7 +759,7 @@ const server = http.createServer(async (req, res) => {
       setSecurityHeaders(res);
       res.writeHead(200, {
         'Content-Type': 'application/xml; charset=utf-8',
-        'Cache-Control': 'public, max-age=3600'
+        'Cache-Control': 'no-cache, no-store, must-revalidate'
       });
       res.end(buildSitemapXml(db, getBaseUrl(req)));
       return;
