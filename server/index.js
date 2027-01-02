@@ -751,6 +751,7 @@ const server = http.createServer(async (req, res) => {
         'Content-Type': 'text/plain; charset=utf-8',
         'Cache-Control': 'no-cache, no-store, must-revalidate'
       });
+      console.log('ROBOTS HANDLER HIT:', buildRobotsTxt(getBaseUrl(req)));
       res.end(buildRobotsTxt(getBaseUrl(req)));
       return;
     }
